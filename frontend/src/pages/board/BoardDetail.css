@@ -1,0 +1,314 @@
+.board-canvas {
+    display: flex;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex: 1;
+    align-items: flex-start;
+    min-height: calc(100vh - var(--header-height));
+}
+
+/* ==================== List Column ==================== */
+.list-column {
+    flex-shrink: 0;
+    width: 300px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - var(--header-height) - 48px);
+}
+
+.list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--border-subtle);
+    min-height: 48px;
+}
+
+.list-title {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+    flex: 1;
+}
+
+.list-title:hover {
+    color: var(--accent-primary-hover);
+}
+
+.list-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    background: var(--bg-hover);
+    border-radius: var(--radius-full);
+    padding: 0 6px;
+}
+
+.list-header-actions {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.list-column:hover .list-header-actions {
+    opacity: 1;
+}
+
+.list-edit-form {
+    flex: 1;
+}
+
+.list-tasks {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+/* ==================== Task Card ==================== */
+.task-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    padding-left: var(--space-xl);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    touch-action: none;
+}
+
+.task-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Drag handle */
+.task-card-grip {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 4px 2px;
+    color: var(--text-muted);
+    cursor: grab;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+}
+
+.task-card-grip:active {
+    cursor: grabbing;
+}
+
+.task-card:hover .task-card-grip {
+    opacity: 1;
+}
+
+.task-card-grip:hover {
+    color: var(--text-secondary);
+    background: var(--bg-hover);
+}
+
+/* Dragging state */
+.task-card-dragging {
+    opacity: 0.4;
+    border-style: dashed;
+    border-color: var(--accent-primary);
+}
+
+/* Overlay card (follows cursor) */
+.task-card-overlay {
+    box-shadow: var(--shadow-lg), 0 0 20px var(--accent-primary-glow);
+    border-color: var(--accent-primary);
+    transform: rotate(2deg) scale(1.02);
+    cursor: grabbing;
+}
+
+.task-card-overlay .task-card-grip {
+    opacity: 1;
+    color: var(--accent-primary);
+}
+
+.task-card-overlay .task-card-delete {
+    display: none;
+}
+
+.task-card-title {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: var(--space-sm);
+}
+
+.task-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.task-card-tags {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+}
+
+.task-card-due {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xxs);
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+
+.task-card-due.overdue {
+    color: var(--danger);
+}
+
+.task-card-assignees {
+    display: flex;
+}
+
+.task-card-assignees .avatar {
+    margin-left: -4px;
+    border: 2px solid var(--surface-2);
+}
+
+.task-card-assignees .avatar:first-child {
+    margin-left: 0;
+}
+
+.task-card-delete {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.task-card:hover .task-card-delete {
+    opacity: 1;
+}
+
+/* Empty list drop zone */
+.list-empty-drop {
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+    border: 1px dashed var(--border-default);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+}
+
+.list-tasks:has(.task-card-dragging) .list-empty-drop,
+.list-tasks-over .list-empty-drop,
+.list-empty-drop:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background: var(--accent-primary-glow);
+}
+
+.list-tasks-over {
+    outline: 2px dashed var(--accent-primary);
+    outline-offset: -2px;
+    border-radius: var(--radius-md);
+    min-height: 60px;
+}
+
+/* ==================== Add Task / List ==================== */
+.add-task-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    width: 100%;
+    padding: var(--space-sm) var(--space-lg);
+    background: none;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-sm);
+    border-top: 1px solid var(--border-subtle);
+    transition: all var(--transition-fast);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.add-task-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.add-task-form {
+    padding: var(--space-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 0 3px var(--accent-primary-glow);
+}
+
+.add-task-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+.add-list-column {
+    flex-shrink: 0;
+    width: 300px;
+}
+
+.add-list-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    width: 100%;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--surface-1);
+    border: 1px dashed var(--border-default);
+    border-radius: var(--radius-lg);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    transition: all var(--transition-base);
+}
+
+.add-list-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background: var(--accent-primary-glow);
+}
+
+.add-list-form {
+    background: var(--surface-1);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+}
+
+.add-list-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}

@@ -1,0 +1,89 @@
+.invite-modal {
+    max-width: 480px;
+}
+
+.invite-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.invite-description {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ==================== Role Picker ==================== */
+.role-picker {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.role-option {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxs);
+    padding: var(--space-md);
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-default);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-align: left;
+    transition: all var(--transition-fast);
+}
+
+.role-option:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-hover);
+}
+
+.role-option.active {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary-glow);
+}
+
+.role-option-title {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.role-option-desc {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    line-height: 1.4;
+}
+
+/* ==================== Messages ==================== */
+.invite-message {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    animation: slideDown var(--transition-base) ease;
+}
+
+.invite-error {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.invite-success {
+    background: var(--success-bg, rgba(16, 185, 129, 0.1));
+    color: var(--success, #10b981);
+    border: 1px solid var(--success, #10b981);
+}
+
+/* ==================== Actions ==================== */
+.invite-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border-subtle);
+}

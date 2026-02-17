@@ -1,0 +1,61 @@
+# ==================== Dependencies ====================
+node_modules/
+.pnp/
+.pnp.js
+
+# ==================== Build Output ====================
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# ==================== Environment ====================
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env*.local
+
+# ==================== Prisma ====================
+prisma/migrations/**/migration_lock.toml
+
+# ==================== IDE / Editors ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ==================== OS Files ====================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==================== Logs ====================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==================== Testing ====================
+coverage/
+.nyc_output/
+
+# ==================== Misc ====================
+*.tgz
+.cache/
+.temp/
+.tmp/
+
+# ==================== Gemini / AI ====================
+.gemini/
+.agent/

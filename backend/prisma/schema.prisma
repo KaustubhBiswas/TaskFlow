@@ -1,0 +1,167 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== ENUMS ====================
+
+enum BoardRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum EntityType {
+  BOARD
+  LIST
+  TASK
+}
+
+enum ActionType {
+  CREATED
+  UPDATED
+  DELETED
+  MOVED
+  ASSIGNED
+  UNASSIGNED
+}
+
+// ==================== MODELS ====================
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  username     String   @unique
+  avatarUrl    String?  @map("avatar_url")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  ownedBoards     Board[]          @relation("BoardOwner")
+  boardMemberships BoardMember[]
+  createdTasks    Task[]           @relation("TaskCreator")
+  taskAssignments TaskAssignment[]
+  activityLogs    ActivityLog[]
+
+  @@map("users")
+}
+
+model Board {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  ownerId     String   @map("owner_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  owner        User          @relation("BoardOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members      BoardMember[]
+  lists        List[]
+  activityLogs ActivityLog[]
+
+  @@index([ownerId])
+  @@map("boards")
+}
+
+model BoardMember {
+  id       String    @id @default(uuid())
+  boardId  String    @map("board_id")
+  userId   String    @map("user_id")
+  role     BoardRole @default(MEMBER)
+  joinedAt DateTime  @default(now()) @map("joined_at")
+
+  // Relations
+  board Board @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([boardId, userId])
+  @@index([boardId])
+  @@index([userId])
+  @@map("board_members")
+}
+
+model List {
+  id        String   @id @default(uuid())
+  boardId   String   @map("board_id")
+  title     String
+  position  Int
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  board Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  tasks Task[]
+
+  @@index([boardId, position])
+  @@map("lists")
+}
+
+model Task {
+  id          String       @id @default(uuid())
+  listId      String       @map("list_id")
+  title       String
+  description String?
+  position    Int
+  dueDate     DateTime?    @map("due_date")
+  priority    TaskPriority @default(MEDIUM)
+  createdBy   String       @map("created_by")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  // Relations
+  list        List             @relation(fields: [listId], references: [id], onDelete: Cascade)
+  creator     User             @relation("TaskCreator", fields: [createdBy], references: [id])
+  assignments TaskAssignment[]
+
+  @@index([listId, position])
+  @@map("tasks")
+}
+
+model TaskAssignment {
+  id         String   @id @default(uuid())
+  taskId     String   @map("task_id")
+  userId     String   @map("user_id")
+  assignedAt DateTime @default(now()) @map("assigned_at")
+
+  // Relations
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, userId])
+  @@index([taskId])
+  @@index([userId])
+  @@map("task_assignments")
+}
+
+model ActivityLog {
+  id         String     @id @default(uuid())
+  boardId    String     @map("board_id")
+  userId     String     @map("user_id")
+  entityType EntityType @map("entity_type")
+  entityId   String     @map("entity_id")
+  action     ActionType
+  metadata   Json?
+  createdAt  DateTime   @default(now()) @map("created_at")
+
+  // Relations
+  board Board @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([boardId, createdAt])
+  @@map("activity_logs")
+}
